@@ -7,14 +7,13 @@
   description = "Home Manager configuration for pi";
 
   inputs = {
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
+
     # The package set Home Manager builds from.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.follows = "pins/nixpkgs-unstable";
 
     # Home Manager; it provides programs.pi-coding-agent.
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs"; # one nixpkgs for both
-    };
+    home-manager.follows = "pins/home-manager-unstable";
 
     # pi's package and the skills/prompts/system options used below.
     nix-pi = {
