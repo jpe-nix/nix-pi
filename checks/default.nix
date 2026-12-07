@@ -21,7 +21,7 @@ let
           home = {
             username = "pi-test";
             homeDirectory = home;
-            stateVersion = "26.05";
+            stateVersion = lib.trivial.release;
           };
           programs.pi-coding-agent.enable = true;
         }
