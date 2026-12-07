@@ -2,17 +2,15 @@
   description = "Template and Home Manager options for pi, the coding agent";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
+    nixpkgs.follows = "pins/nixpkgs-unstable";
 
     # The pi package. Not `follows`-ed onto our nixpkgs on purpose: its own pin
     # is what cache.numtide.com has built, so following ours forfeits the cache.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     # Used only by `checks` to evaluate the module and template in a real Home Manager.
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    home-manager.follows = "pins/home-manager-unstable";
   };
 
   nixConfig = {
@@ -28,6 +26,7 @@
       nixpkgs,
       llm-agents,
       home-manager,
+      ...
     }:
     let
       inherit (nixpkgs) lib;
