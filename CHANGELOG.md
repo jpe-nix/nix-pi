@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/jpe-nix/nix-pi/compare/v1.1.0...v1.2.0) (2026-12-12)
+
+
+### Features
+
+* **agent:** opencode-qwen run j-399a22b882e89742 ([e740e9b](https://github.com/jpe-nix/nix-pi/commit/e740e9b6454b5f8d2fba26012bd9c995f2f5434c))
+
 ## [1.1.0](https://github.com/jpe-nix/nix-pi/compare/v1.0.0...v1.1.0) (2026-12-12)
 
 
